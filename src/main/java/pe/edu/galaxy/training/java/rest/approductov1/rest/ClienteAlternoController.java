@@ -138,7 +138,7 @@ public class ClienteAlternoController {
 
 		log.info("===> Registros encontrados: {}", correos); // Log tipo DEBUG
 		log.info("===> Registros encontrados: {}", primeraEntidad); // Log tipo DEBUG
-
+		log.info("===> Registros razon social: {}", primeraEntidad.get().getRazonSocial()); // Log tipo DEBUG
 		return ResponseEntity.ok("mi valor " + listado);
 	}
 
