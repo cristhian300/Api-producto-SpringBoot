@@ -1,4 +1,4 @@
-package pe.edu.galaxy.training.java.rest.approductov1.rest;
+package pe.edu.galaxy.training.java.rest.approductov1.rest.controller;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.entity.Producto;
-import pe.edu.galaxy.training.java.rest.approductov1.rest.request.ProductoRequest;
+import pe.edu.galaxy.training.java.rest.approductov1.rest.dto.ProductoRequest;
 import pe.edu.galaxy.training.java.rest.approductov1.service.ProductoService;
 
 @RestController

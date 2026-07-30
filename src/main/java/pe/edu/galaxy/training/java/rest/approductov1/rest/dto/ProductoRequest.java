@@ -1,4 +1,4 @@
-package pe.edu.galaxy.training.java.rest.approductov1.rest.request;
+package pe.edu.galaxy.training.java.rest.approductov1.rest.dto;
 
 import lombok.Data;
 

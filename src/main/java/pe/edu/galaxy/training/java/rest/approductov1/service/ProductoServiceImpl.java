@@ -29,7 +29,7 @@ public class ProductoServiceImpl implements ProductoService{
 
 	@Override
 	public Producto update(Producto producto) {
-		Producto oProducto= productoRespository.getById(producto.getId());
+		Producto oProducto= productoRespository.getReferenceById(producto.getId());
 		
 		BeanUtils.copyProperties(producto, oProducto);
 		
@@ -40,7 +40,7 @@ public class ProductoServiceImpl implements ProductoService{
 
 	@Override
 	public Producto delete(Producto producto) {
-		Producto oProducto= productoRespository.getById(producto.getId());
+		Producto oProducto= productoRespository.getReferenceById(producto.getId());
 		oProducto.setEstado("0");
 		return productoRespository.save(oProducto);
 	}

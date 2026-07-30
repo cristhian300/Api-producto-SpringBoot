@@ -1,14 +1,17 @@
 package pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.entity;
 
 import java.io.Serializable;
+import java.util.List;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -48,5 +51,10 @@ public class ClienteEntity implements Serializable{
 	
 	@Column(name = "ESTADO")
 	private String estado;
+	
+	// Agrega esto dentro de tu ClienteEntity:
+
+	@OneToMany(mappedBy = "cliente", fetch = FetchType.LAZY)
+	private List<PedidoEntity> pedidos;
 
 }

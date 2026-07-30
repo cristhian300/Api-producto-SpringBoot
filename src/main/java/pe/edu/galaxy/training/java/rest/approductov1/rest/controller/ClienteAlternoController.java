@@ -1,4 +1,4 @@
-package pe.edu.galaxy.training.java.rest.approductov1.rest;
+package pe.edu.galaxy.training.java.rest.approductov1.rest.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -7,6 +7,8 @@ import pe.edu.galaxy.training.java.rest.approductov1.domain.model.Cliente;
 import pe.edu.galaxy.training.java.rest.approductov1.domain.ports.in.commands.ClienteCommandUseCase;
 import pe.edu.galaxy.training.java.rest.approductov1.domain.ports.in.queries.ClienteQueryUseCase;
 import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.ClientePersistenceAdapter;
+import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.dto.ClientePedidoDto;
+import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.dto.ClientePedidoProjection;
 import pe.edu.galaxy.training.java.rest.approductov1.rest.dto.ApiResponse;
 import pe.edu.galaxy.training.java.rest.approductov1.rest.dto.ClienteRequest;
 import pe.edu.galaxy.training.java.rest.approductov1.rest.dto.ClienteResponse;
@@ -93,6 +95,22 @@ public class ClienteAlternoController {
 //		return ResponseEntity.noContent().build();
 		return  ResponseEntity.ok(ApiResponse.success( null, "Registro eliminado " + id));
 	}
+	
+	// ==========================================================
+		// NUEVOS ENDPOINTS CONSULTAS JOIN (PROJECTION Y RECORD)
+		// ==========================================================
+
+		@GetMapping("/pedidos/projection")
+		public ResponseEntity<ApiResponse<List<ClientePedidoProjection>>> findClientePedidosProjection() {
+			List<ClientePedidoProjection> lista = queryUseCase.findClientePedidosProjection();
+			return ResponseEntity.ok(ApiResponse.success(lista, "Consulta JOIN realizada con éxito (Interface Projection)"));
+		}
+
+		@GetMapping("/pedidos/record")
+		public ResponseEntity<ApiResponse<List<ClientePedidoDto>>> findClientePedidosRecord() {
+			List<ClientePedidoDto> lista = queryUseCase.findClientePedidosRecord();
+			return ResponseEntity.ok(ApiResponse.success(lista, "Consulta JOIN realizada con éxito (Java 17 Record DTO)"));
+		}
 
 	@PostMapping("/testEnvio")
 	public ResponseEntity<String> getMethodName(@RequestBody ClienteRequest dato) {

@@ -1,26 +1,39 @@
 package pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Component;
+
+import com.querydsl.core.types.Projections;
+import com.querydsl.jpa.impl.JPAQueryFactory;
+
 import pe.edu.galaxy.training.java.rest.approductov1.domain.model.Cliente;
 import pe.edu.galaxy.training.java.rest.approductov1.domain.ports.out.ClienteCommandRepositoryPort;
 import pe.edu.galaxy.training.java.rest.approductov1.domain.ports.out.ClienteQueryRepositoryPort;
+import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.dto.ClientePedidoDto;
+import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.dto.ClientePedidoProjection;
 import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.entity.ClienteEntity;
+import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.entity.QClienteEntity;
+import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.entity.QPedidoEntity;
 import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.mapper.ClientePersistenceMapper;
 import pe.edu.galaxy.training.java.rest.approductov1.infrastructure.adapters.out.persistence.repository.ClienteRepository;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-
+ 
 @Component
 public class ClientePersistenceAdapter implements ClienteQueryRepositoryPort, ClienteCommandRepositoryPort {
 
     private final ClienteRepository clienteRepository;
     private final ClientePersistenceMapper clienteMapper;
+    
+   
+    private final JPAQueryFactory queryFactory;
 
-    public ClientePersistenceAdapter(ClienteRepository clienteRepository, ClientePersistenceMapper clienteMapper) {
+   
+	public ClientePersistenceAdapter(ClienteRepository clienteRepository, ClientePersistenceMapper clienteMapper,JPAQueryFactory queryFactory) {
         this.clienteRepository = clienteRepository;
         this.clienteMapper = clienteMapper;
+        this.queryFactory = queryFactory;
     }
 
     // --- MÉTODOS DE LECTURA (ClienteQueryRepositoryPort) ---
@@ -78,4 +91,36 @@ public class ClientePersistenceAdapter implements ClienteQueryRepositoryPort, Cl
     	clienteRepository.save(item);
 //        clienteRepository.deleteById(id);
     }
+
+	@Override
+	public List<ClientePedidoProjection> findClientePedidosProjection() {
+		// TODO Auto-generated method stub
+		return clienteRepository.findClientePedidosProjection();
+	}
+
+	@Override
+	public List<ClientePedidoDto> findClientePedidosRecord() {
+		// TODO Auto-generated method stub
+		return clienteRepository.findClientePedidosRecord();
+	}
+	
+	public List<ClientePedidoDto> obtenerClientesPedidosQueryDSL() {
+	    QClienteEntity cliente = QClienteEntity.clienteEntity;
+	    QPedidoEntity pedido = QPedidoEntity.pedidoEntity;
+
+	    return queryFactory
+	        .select(Projections.constructor(
+	            ClientePedidoDto.class,
+	            cliente.id,
+	            cliente.razonSocial,
+	            cliente.ruc,
+	            pedido.id,
+	            pedido.total,
+	            pedido.estado
+	        ))
+	        .from(cliente)
+	        .innerJoin(cliente.pedidos, pedido)
+	        .where(cliente.estado.eq("1"))
+	        .fetch();
+	}
 }
